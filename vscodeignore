@@ -1,0 +1,13 @@
+# Files/folders to exclude when packaging the extension with `vsce package`
+
+.vscode/**
+node_modules/**
+.gitignore
+.eslintrc*
+*.vsix
+**/*.map
+**/.DS_Store
+Thumbs.db
+
+# Keep assets/sounds (your mp3 files are needed at runtime)
+# Do NOT add assets/** here

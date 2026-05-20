@@ -1,0 +1,87 @@
+{
+  "name": "diagnostic-sound-alert",
+  "displayName": "Rag-Korla Error Sound",
+  "description": "Plays a sound whenever VS Code detects errors or warnings in your code",
+  "version": "1.0.3",
+  "publisher": "likhon-mondol",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "sound",
+    "alert",
+    "error",
+    "warning",
+    "diagnostic",
+    "audio"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Diagnostic Sound Alert",
+      "properties": {
+        "diagnosticSoundAlert.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable or disable all sound alerts globally"
+        },
+        "diagnosticSoundAlert.volume": {
+          "type": "number",
+          "default": 0.8,
+          "minimum": 0,
+          "maximum": 1,
+          "markdownDescription": "Volume level for sounds. Range: `0.0` (silent) to `1.0` (full volume)"
+        },
+        "diagnosticSoundAlert.showNotifications": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show VS Code status bar / notification messages when problems are detected"
+        },
+        "diagnosticSoundAlert.cooldownMs": {
+          "type": "number",
+          "default": 2000,
+          "minimum": 500,
+          "maximum": 30000,
+          "description": "Minimum milliseconds to wait between playing sounds (prevents spam)"
+        },
+        "diagnosticSoundAlert.playErrorSound": {
+          "type": "boolean",
+          "default": true,
+          "description": "Play sound for errors"
+        },
+        "diagnosticSoundAlert.playWarningSound": {
+          "type": "boolean",
+          "default": true,
+          "description": "Play sound for warnings (only when no errors are present)"
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "diagnosticSoundAlert.toggle",
+        "title": "Diagnostic Sound Alert: Toggle On/Off"
+      },
+      {
+        "command": "diagnosticSoundAlert.testError",
+        "title": "Diagnostic Sound Alert: Test Error Sound"
+      },
+      {
+        "command": "diagnosticSoundAlert.testWarning",
+        "title": "Diagnostic Sound Alert: Test Warning Sound"
+      }
+    ]
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^2.22.0"
+  }
+}
